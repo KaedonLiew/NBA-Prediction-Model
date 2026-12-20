@@ -1,0 +1,27 @@
+import pandas as pd
+df = pd.read_csv("data/games.csv")      # load a CSV
+df.head()  df.info()  df.describe()      # first look at the table
+
+# Selecting
+df["PTS"]                     # one column, which gives a Series
+df[["TEAM", "PTS"]]           # several columns, which gives a DataFrame
+df.loc[5, "PTS"]              # by row label and column name
+df.iloc[5, 2]                 # by position number (row 5, column 2)
+df.loc[df["PTS"] > 120]       # rows where the condition is True
+df.loc[(df["PTS"] > 120) & (df["HOME"] == 1)]   # use & and | with brackets, not and/or
+
+# Grouping and sorting
+df.groupby("TEAM")["PTS"].mean()              # average points per team
+df.groupby("TEAM").agg(["mean", "max"])       # several stats at once
+df.sort_values("PTS", ascending=False)
+
+# Missing data and types
+df.isna().sum()               # count missing values per column
+df["PTS"] = df["PTS"].fillna(0)
+df["GAME_DATE"] = pd.to_datetime(df["GAME_DATE"])
+df.dtypes
+
+# Renaming and combining
+df = df.rename(columns={"PTS": "points"})
+pd.concat([df_2023, df_2024])              # stack tables on top of each other
+home.merge(away, on="GAME_ID")             # join side by side on a shared column
